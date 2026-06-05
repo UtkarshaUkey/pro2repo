@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber Ride Arrival</title>
+    <style>
+        * {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: black;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 400px;
+        }
+        h1 {
+            color: #28a745;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #28a745;
+        }
+        .details {
+            text-align: left;
+            margin-top: 10px;
+        }
+        .details p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        .map-container {
+            margin-top: 15px;
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🚗 Your Uber is Arriving in <span id="arrival-time">5</span> min</h1>
+        <img id="profile-pic" class="profile-pic" src="https://via.placeholder.com/100" alt="Driver Profile">
+        
+        <div class="details">
+            <p><strong>Name:</strong> <span id="name">John Doe</span></p>
+            <p><strong>Email:</strong> <span id="email">johndoe@example.com</span></p>
+            <p><strong>Mobile:</strong> <span id="mobile">+123 456 7890</span></p>
+            <p><strong>Number Plate:</strong> <span id="numberplate">ABC-1234</span></p>
+            <p><strong>Bike Name:</strong> <span id="bikename">Yamaha R15</span></p>
+        </div>
+
+        <div class="map-container">
+            <iframe id="mapFrame" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <script>
+        function showLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(position => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    document.getElementById("mapFrame").src =
+                        `https://www.google.com/maps/embed/v1/place?key=YOUR_GOOGLE_MAPS_API_KEY&q=${lat},${lng}`;
+                }, error => {
+                    console.error("Error fetching location:", error);
+                    alert("Location access denied. Please allow location permissions.");
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        // Generate random arrival time between 3-10 minutes
+        function setArrivalTime() {
+            const time = Math.floor(Math.random() * 8) + 3; 
+            document.getElementById("arrival-time").textContent = time;
+        }
+
+        // Fake driver details (replace with real API later)
+        function loadDriverDetails() {
+            document.getElementById("name").textContent = "Alex Johnson";
+            document.getElementById("email").textContent = "alex.johnson@example.com";
+            document.getElementById("mobile").textContent = "+987 654 3210";
+            document.getElementById("numberplate").textContent = "XYZ-5678";
+            document.getElementById("bikename").textContent = "Honda CBR500R";
+            document.getElementById("profile-pic").src = "https://randomuser.me/api/portraits/men/45.jpg"; 
+        }
+
+        // Load everything on page load
+        window.onload = function() {
+            showLocation();
+            setArrivalTime();
+            loadDriverDetails();
+        };
+    </script>
+
+</body>
+</html>

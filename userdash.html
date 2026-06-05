@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<style>
+    :root {
+        --primary-color: #4a00e0;
+        --secondary-color: #8e2de2;
+        --accent-color: #00fff0;
+        --background-color: #0f0f1e;
+        --surface-color: #1a1a2e;
+        --text-primary: #ffffff;
+        --text-secondary: #b3b3b3;
+        --success-color: #00ff9d;
+        --warning-color: #ffd700;
+        --danger-color: #ff4757;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-primary);
+    }
+
+    .dashboard {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        width: 250px;
+        background-color: var(--surface-color);
+        padding: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .logo {
+        width: 40px;
+        height: 40px;
+        margin-right: 10px;
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--accent-color);
+    }
+
+    .sidebar-header h2 {
+        color: var(--accent-color);
+        font-size: 1.5rem;
+        text-shadow: 0 0 10px var(--accent-color);
+    }
+
+    .nav-links {
+        list-style: none;
+    }
+
+    .nav-links li {
+        margin-bottom: 10px;
+    }
+
+    .nav-links a {
+        display: flex;
+        align-items: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        padding: 10px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links .active a {
+        background-color: var(--primary-color);
+        color: var(--text-primary);
+        box-shadow: 0 0 15px var(--primary-color);
+    }
+
+    .nav-links i {
+        margin-right: 10px;
+        font-size: 1.2rem;
+    }
+
+    .main-content {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background-color: var(--surface-color);
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-right: 10px;
+        box-shadow: 0 0 10px var(--accent-color);
+    }
+
+    table {
+        width: 80%;
+        border-collapse: collapse;
+        margin: 20px auto;
+        background-color: var(--surface-color);
+        border-radius: 10px;
+        padding: 20px;
+        color: var(--text-primary);
+    }
+
+    th, td {
+        text-align: center;
+        padding: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    th {
+        color: var(--accent-color);
+        font-size: 14px;
+    }
+
+    td button {
+        padding: 5px 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: var(--primary-color);
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+    }
+
+    td button:hover {
+        box-shadow: 0 0 15px var(--accent-color);
+    }
+</style>
+
+<body>
+    <div class="dashboard">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="https://via.placeholder.com/50" alt="Logo" class="logo">
+                <h2>TripAdvisor</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#"><i class="fas fa-location-dot"></i> Place-To-go</a></li>
+                <li><a href="#"><i class="fa fa-light fa-bell"></i> User Requests</a></li>
+                <li><a href="#"><i class="fa-solid fa-motorcycle"></i> Bike Details</a></li>
+                <li><a href="#"><i class="fas fa-user"></i> User Profile</a></li>
+                <li><a href="home.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <header>
+                <div class="user-info">
+                    <a href="userprofile.html"><img src="https://via.placeholder.com/40" alt="User Avatar" class="avatar"></a>
+                    <span>John Doe</span>
+                </div>
+            </header>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Date</th>
+                        <th>Price</th>
+                        <th>Time</th>
+                        <th>Advisor Profile</th>
+                        <th>Send Request</th>
+                    </tr>
+                </thead>
+                <tbody id="locationsBody"></tbody>
+            </table>
+        </main>
+    </div>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        const locationsBody = document.getElementById("locationsBody");
+        if (!locationsBody) {
+            console.error("❌ Table body with id 'locationsBody' not found.");
+            return;
+        }
+    
+        try {
+            const response = await fetch("http://localhost:2000/addlocation");
+            const locations = await response.json();
+            console.log("Fetched locations:", locations); // Debug: Check what you get
+    
+            locationsBody.innerHTML = ""; // Clear existing data
+    
+            locations.forEach((loc) => {
+                // Check if loc.userId exists and has an _id property
+                if (!loc.userId || !loc.userId._id) {
+                    console.warn("⚠️ Missing userId in location:", loc);
+                    return;
+                }
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${loc.from}</td>
+                    <td>${loc.to}</td>
+                    <td>${loc.date}</td>
+                    <td>${loc.price}</td>
+                    <td>${loc.time}</td>
+                    <td>
+                        <button onclick="viewProfile('${loc.userId._id}')">View Profile</button>
+                    </td>
+                    <td>
+                        <button onclick="sendRequest('${loc._id}', '${loc.userId._id}')">Send Request</button>
+                    </td>
+                `;
+                locationsBody.appendChild(row);
+            });
+    
+        } catch (error) {
+            console.error("❌ Error fetching locations:", error);
+        }
+    });
+    
+    // Function to view user profile
+    function viewProfile(userId) {
+        if (!userId) {
+            alert("User ID not found!");
+            return;
+        }
+        // Redirect to profile.html with the userId as query parameter
+        window.location.href = `profile.html?userid=${userId}`;
+    }
+    
+    // Function to send request
+    function sendRequest(locationId, advisorId) {
+        if (!locationId || !advisorId) {
+            console.error("❌ Missing required parameters!");
+            return;
+        }
+    
+        fetch("http://localhost:2000/sendRequest", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ locationId, advisorId }) // Include advisor's userId
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert("Request sent successfully!");
+            console.log("✅ Request sent:", data);
+        })
+        .catch(error => console.error("❌ Error sending request:", error));
+    }
+</script>
+<script>
+function sendRequest(locationId, advisorId) {
+    if (!locationId || !advisorId) {
+        console.error("❌ Missing required parameters!");
+        return;
+    }
+
+    fetch("http://localhost:2000/sendRequest", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ locationId, advisorId }) // Include advisor's userId
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert("Request sent successfully!");
+        console.log("✅ Request sent:", data);
+    })
+    .catch(error => console.error("❌ Error sending request:", error));
+}
+//
+fetch('http://localhost:2000/sendRequest', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ userId: "12345", requestData: "Example request" })
+})
+.then(response => response.json())
+.then(data => console.log("✅ Request sent:", data))
+.catch(error => console.error("Error:", error));
+
+</script>
+
+ 
+
+
+
+</body>
+</html>

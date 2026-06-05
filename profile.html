@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile & Bike Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #d32f2f, #1976d2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .details-card {
+            background: black;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-card {
+            width: 300px;
+            height: 300px;
+            margin-top: 100px;
+            color: white;
+            border-radius: 10px;
+        }
+
+
+        .details-card {
+            width: 65%;
+            padding: 30px;
+            color: white;
+        }
+
+        .details-card h2 {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ff0080, #ffcc00);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .details-card p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        .details-card .label {
+            font-weight: bold;
+        }
+
+        .details-card .bar {
+            background: black;
+            height: 10px;
+            width: 100%;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .profilepic {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            border-radius: 50px;
+            overflow: hidden;
+            background-color: #111;
+            margin-left: 60px;
+            border: 1px solid black
+            
+        }
+
+        .profilepic:hover .profilepic__content {
+            opacity: 1;
+        }
+
+        .profilepic:hover .profilepic__image {
+            opacity: 0.5;
+        }
+
+        .profilepic__image {
+
+            width: 100%;
+            height: 100%;
+            opacity: 1;
+            transition: opacity 0.2s ease-in-out;
+        }
+
+        .profilepic__content {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .profilepic__icon {
+            color: white;
+            padding-bottom: 8px;
+        }
+
+        .fas {
+            font-size: 20px;
+        }
+
+        .profilepic__text {
+            text-transform: uppercase;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        input {
+            background-color: white;
+            border: none;
+            font-size: 20px;
+        }
+
+        #image {
+            width: 200px;
+            height: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="/profilepage" method="post" enctype="multipart/form-data" id="profile">
+        <div class="container">
+            <div class="profile-card">
+                <div class="ja">
+                    <div class="profilepic">
+                        <img id="output" class="profilepic__image">
+                        <div class="profilepic__content">
+                            <label for="file-input">
+                                <span class="profilepic__icon"><i class="fas fa-camera"></i></span>
+                                <span class="profilepic__text" id="photo" name="photo">Edit Profile</span>
+                            </label>
+                            <input id="file-input" type="file" accept="image/*" name="photo" style="display: none;"
+                                onchange="loadFile(event)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="details-card">
+                <h2>Profile Details</h2>
+                <a><span class="label">First Name:</span> <a id="name"></a></a><br><br>
+                <a><span class="label">Last Name:</span> <a id="last-name"></a></a><br><br>
+                <a><span class="label">Email:</span> <a id="email"></a></a><br><br>
+                <a><span class="label">Contact No:</span> <a id="phone"></a></a><br><br>
+                <a><span class="label">Gender:</span> <a id="gender"></a></a><br> <br>
+                <a><span class="numberplate">Numberplate-No:</span> <a id="numberplate"></a></a><br> <br>
+                <a><span class="label">BikeName:</span> <a id="bikename"></a></a><br> <br>
+                <a><span class="label">licence:</span> <br>
+                    <img id="image" alt=""> <br>
+
+                    <button>Save</button>
+            </div>
+        </div>
+    </form>
+    <script>
+        function loadFile(event) {
+            var output = document.getElementById('output');
+            output.src = URL.createObjectURL(event.target.files[0]);
+            output.onload = function () {
+                URL.revokeObjectURL(output.src);
+            }
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+    </script>
+    <script>
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Get userId from URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                const userId = urlParams.get('userid');
+
+                if (!userId) {
+                    console.error("❌ No user ID provided in URL");
+                    alert("Error: No user ID provided");
+                    return;
+                }
+
+                console.log("🔍 Fetching profile for user ID:", userId);
+
+                // Fetch user profile by ID
+                const userResponse = await fetch(`http://localhost:2000/user/${userId}`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                });
+
+                if (!userResponse.ok) {
+                    throw new Error(`Failed to fetch user profile: ${userResponse.status}`);
+                }
+
+                const userData = await userResponse.json();
+                console.log("Profile Data:", userData);
+
+                // Populate profile data
+                document.getElementById('name').textContent = userData.first || 'N/A';
+                document.getElementById('last-name').textContent = userData.last || 'N/A';
+                document.getElementById('email').textContent = userData.email || 'N/A';
+                document.getElementById('phone').textContent = userData.mobile || 'N/A';
+                document.getElementById('gender').textContent = userData.gender || 'N/A';
+                document.getElementById('numberplate').textContent = userData.numberplate || 'N/A';
+                document.getElementById('bikename').textContent = userData.bikename || 'N/A';
+
+                // Display user image if available
+                if (userData.image) {
+                    document.getElementById('image').src = `data:image/jpeg;base64,${userData.image}`;
+                }
+
+                // Display profile picture if available
+                if (userData.photo) {
+                    document.getElementById('output').src = `data:image/jpeg;base64,${userData.photo}`;
+                }
+
+            } catch (error) {
+                console.error("❌ Error fetching profile:", error);
+         
+            }
+        });
+
+        function loadFile(event) {
+            var output = document.getElementById('output');
+            output.src = URL.createObjectURL(event.target.files[0]);
+            output.onload = function () {
+                URL.revokeObjectURL(output.src);
+            }
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+    </script>
+    <script>
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Get locationId and creatorId from URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                const locationId = urlParams.get('locationId');
+                
+                if (!locationId) {
+                    console.error("❌ No location ID provided in URL");
+                    alert("Error: No location ID provided");
+                    return;
+                }
+
+                // First fetch the location details to get the creator's ID
+                const locationResponse = await fetch(`http://localhost:2000/location/${locationId}`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                });
+
+                if (!locationResponse.ok) {
+                    throw new Error(`Failed to fetch location: ${locationResponse.status}`);
+                }
+
+                const locationData = await locationResponse.json();
+                const creatorId = locationData.userId; // Assuming userId is stored in location data
+
+                // Then fetch the creator's profile
+                const userResponse = await fetch(`http://localhost:2000/user/${creatorId}`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                });
+
+                if (!userResponse.ok) {
+                    throw new Error(`Failed to fetch user profile: ${userResponse.status}`);
+                }
+
+                const userData = await userResponse.json();
+                console.log("Profile Data:", userData);
+
+                // Populate profile data
+                document.getElementById('name').textContent = userData.first || 'N/A';
+                document.getElementById('last-name').textContent = userData.last || 'N/A';
+                document.getElementById('email').textContent = userData.email || 'N/A';
+                document.getElementById('phone').textContent = userData.mobile || 'N/A';
+                document.getElementById('gender').textContent = userData.gender || 'N/A';
+                document.getElementById('numberplate').textContent = userData.numberplate || 'N/A';
+                document.getElementById('bikename').textContent = userData.bikename || 'N/A';
+
+                // Display user image if available
+                if (userData.image) {
+                    document.getElementById('image').src = `data:image/jpeg;base64,${userData.image}`;
+                }
+
+                // Display profile picture if available
+                if (userData.photo) {
+                    document.getElementById('output').src = `data:image/jpeg;base64,${userData.photo}`;
+                }
+
+            } catch (error) {
+                console.error("❌ Error fetching profile:", error);
+                alert("Error loading profile data. Please try again later.");
+            }
+        });
+
+
+
+
+
+    </script>
+    <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+        try {
+            console.log("🔍 Fetching user profile...");
+    
+            const userResponse = await fetch("http://localhost:2000/profile", {
+                method: "GET",
+                credentials: "include", // Ensure session is sent
+                headers: { "Content-Type": "application/json" }
+            });
+    
+            if (!userResponse.ok) {
+                throw new Error(`Failed to fetch user profile: ${userResponse.status}`);
+            }
+    
+            const userData = await userResponse.json();
+            console.log("✅ Profile Data:", userData);
+    
+            // Populate profile fields
+            document.getElementById('name').textContent = userData.first || 'N/A';
+            document.getElementById('last-name').textContent = userData.last || 'N/A';
+            document.getElementById('email').textContent = userData.email || 'N/A';
+            document.getElementById('phone').textContent = userData.mobile || 'N/A';
+            document.getElementById('gender').textContent = userData.gender || 'N/A';
+            document.getElementById('numberplate').textContent = userData.numberplate || 'N/A';
+            document.getElementById('bikename').textContent = userData.bikename || 'N/A';
+    
+            // Display profile image
+            if (userData.image) {
+                document.getElementById('photo').src = `data:image/jpeg;base64,${userData.image}`;
+            }
+    
+            if (userData.licence) {
+                document.getElementById('image').src = `data:image/jpeg;base64,${userData.licence}`;
+            }
+    
+        } catch (error) {
+            console.error("❌ Error fetching profile:", error);
+            alert("Error loading profile data. Please try again.");
+        }
+    });
+</script>
+
+</body>
+
+</html>

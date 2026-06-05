@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+    <style>
+        /* style.css */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: black;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .card {
+            max-width: 33rem;
+            background: #fff;
+            padding: 1rem;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            border-radius: 0.5rem;
+            margin-top: 20px;
+        }
+
+        .card p {
+            margin-bottom: 10px;
+        }
+
+        .star {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: gold;
+        }
+
+        .star:hover {
+            transform: scale(1.2);
+        }
+
+        #average {
+            color: white;
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="margin-top: 20px; color: white;">User Behaviour</h1>
+
+    <!-- Question Cards -->
+    <div class="card">
+        <p>What is your name?</p>
+        <span onclick="rate(1, 0)" class="star">★</span>
+        <span onclick="rate(2, 0)" class="star">★</span>
+        <span onclick="rate(3, 0)" class="star">★</span>
+        <span onclick="rate(4, 0)" class="star">★</span>
+        <span onclick="rate(5, 0)" class="star">★</span>
+        <h3 id="output0">Rating is: 0/5</h3>
+    </div>
+
+    <div class="card">
+        <p>what kind of person you want in trip?</p>
+        <span onclick="rate(1, 1)" class="star">★</span>
+        <span onclick="rate(2, 1)" class="star">★</span>
+        <span onclick="rate(3, 1)" class="star">★</span>
+        <span onclick="rate(4, 1)" class="star">★</span>
+        <span onclick="rate(5, 1)" class="star">★</span>
+        <h3 id="output1">Rating is: 0/5</h3>
+    </div>
+
+    <div class="card">
+        <p>Do you love Drive?</p>
+        <span onclick="rate(1, 2)" class="star">★</span>
+        <span onclick="rate(2, 2)" class="star">★</span>
+        <span onclick="rate(3, 2)" class="star">★</span>
+        <span onclick="rate(4, 2)" class="star">★</span>
+        <span onclick="rate(5, 2)" class="star">★</span>
+        <h3 id="output2">Rating is: 0/5</h3>
+    </div>
+
+    <div class="card">
+        <p> How happy do you feel when you go on a trip?</p>
+        <span onclick="rate(1, 3)" class="star">★</span>
+        <span onclick="rate(2, 3)" class="star">★</span>
+        <span onclick="rate(3, 3)" class="star">★</span>
+        <span onclick="rate(4, 3)" class="star">★</span>
+        <span onclick="rate(5, 3)" class="star">★</span>
+        <h3 id="output3">Rating is: 0/5</h3>
+    </div>
+
+    <div class="card">
+        <p>How happy do you feel when you go on a trip?</p>
+        <span onclick="rate(1, 4)" class="star">★</span>
+        <span onclick="rate(2, 4)" class="star">★</span>
+        <span onclick="rate(3, 4)" class="star">★</span>
+        <span onclick="rate(4, 4)" class="star">★</span>
+        <span onclick="rate(5, 4)" class="star">★</span>
+        <h3 id="output4">Rating is: 0/5</h3>
+    </div>
+
+    <!-- Pie Chart -->
+    <canvas id="myChart" style="width:100%;max-width:900px;margin-top:30px;"></canvas>
+
+    <!-- Average Percentage -->
+    <div id="average">Average Percentage: 0%</div>
+
+    <script>
+        // Initialize ratings array for 5 questions
+        const ratings = [0, 0, 0, 0, 0];
+
+        // Create a chart instance
+        const chartContext = document.getElementById("myChart").getContext("2d");
+        const pieChart = new Chart(chartContext, {
+            type: "pie",
+            data: {
+                labels: ["Question 1", "Question 2", "Question 3", "Question 4", "Question 5"],
+                datasets: [{
+                    backgroundColor: ["#b91d47", "#00aba9", "#2b5797", "#e8c3b9", "#1e7145"],
+                    data: ratings
+                }]
+            },
+            options: {
+                title: {
+                    display: true,
+                    text: "User Ratings Analysis"
+                }
+            }
+        });
+
+        // Update chart and rating display
+        function updateChart() {
+            pieChart.data.datasets[0].data = ratings;
+            pieChart.update();
+            updateAverage();
+        }
+
+        // Update average percentage
+        function updateAverage() {
+            const totalRating = ratings.reduce((sum, rating) => sum + rating, 0);
+            const maxRating = ratings.length * 5; // Maximum possible rating
+            const averagePercentage = (totalRating / maxRating) * 100;
+            document.getElementById("average").innerText = `Average Percentage: ${averagePercentage.toFixed(2)}%`;
+        }
+
+        // Rating function
+        function rate(value, questionIndex) {
+            ratings[questionIndex] = value;
+            document.getElementById(`output${questionIndex}`).innerText = `Rating is: ${value}/5`;
+            updateChart();
+        }
+    </script>
+<a href="userdash.html"><button style="width:200px;background-color: blue;border-radius:5px; height:50px">Submit</button></a>
+</body>
+</html>
